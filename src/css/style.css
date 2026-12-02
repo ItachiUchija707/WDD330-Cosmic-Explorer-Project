@@ -1,0 +1,30 @@
+:root {
+  --font-body: "Nobile", sans-serif;
+  --font-subheadings: "Turret Road", sans-serif;
+  --font-headers: "Bruno Ace SC", sans-serif;
+  /* colors */
+  --smerald-darker-primary-color: #065A60;
+  --smerald-secondary-color: #006466;
+  --purple-tertiary-color: #4D194D;
+  --darkblue-color: #212F45;
+  --darkblue-purple: #272640;
+  --dark-light-purple: #312244;
+  --text-color: #EFF8FB;
+
+  /* sizes */
+  --font-base: 18px;
+  --small-font: 0.8em;
+  --large-font: 1.2em;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-base);
+  color: var(--dark-grey);
+}

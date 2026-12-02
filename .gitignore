@@ -1,0 +1,11 @@
+.DS_Store
+.cache
+.vscode
+web_modules
+node_modules
+dist
+.env
+
+# Local backup and original template
+/cosmic-explorer-git-backup/
+/wdd330-cosmic-explorer/
