@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cosmic Explorer | Search & Explore</title>
+    <meta name="description" content="Search NASA missions, telescopes, and cosmic imagery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Nobile:wght@400;700&family=Turret+Road:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/explore.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Explore NASA Imagery</h1>
+        <nav aria-label="Primary navigation">
+            <a href="index.html">APOD Home</a>
+            <a href="explore.html">Explore Search</a>
+            <a href="binnacle.html">Binnacle</a>
+        </nav>
+        <form class="search-form" id="search-form" action="explore.html" method="get">
+            <label for="user-query">Search NASA archive</label>
+            <input id="user-query" name="q" type="search" placeholder="e.g., Apollo, nebula, JWST">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+    <div id="userAlerts"></div>
+    <main id="results-container" class="results-grid"></main>
+    <template id="nasa-card-template">
+        <section class="card">
+            <h2></h2>
+            <p></p>
+            <img src="" alt="">
+            <button type="button" class="save-btn">Save to Binnacle</button>
+        </section>
+    </template>
+    <dialog id="item-detail-dialog" aria-labelledby="dialog-title">
+        <article class="detail-view" id="detailView">
+            <button type="button" id="close-dialog-btn" aria-label="Close details">Close</button>
+            <h2 id="dialog-title"></h2>
+            <p class="detail-photographer"></p>
+            <p class="detail-location"></p>
+            <img src="" alt="">
+            <p class="detail-description"></p>
+            <button type="button" class="save-btn">Save to Binnacle</button>
+        </article>
+    </dialog>
+    <footer>
+        <p>© <span id="year">2026</span> Cosmic Explorer</p>
+    </footer>
+</body>
+
+</html>

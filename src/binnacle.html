@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cosmic Explorer | Saved binnacle</title>
+    <meta name="description" content="View saved space imagery, missions, and personal observing notes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Nobile:wght@400;700&family=Turret+Road:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/binnacle.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Saved binnacle & Notes</h1>
+        <nav aria-label="Primary navigation">
+            <a href="index.html">APOD Home</a>
+            <a href="explore.html">Explore Search</a>
+            <a href="binnacle.html">Saved Watchlist</a>
+        </nav>
+    </header>
+
+    <main id="binnacle-container" class="results-grid"></main>
+
+    <template id="binnacle-template">
+        <article class="card">
+            <h2></h2>
+            <p></p>
+            <img src="" alt="">
+            <label>
+                Observation Notes
+                <textarea rows="3" class="note-input"></textarea>
+            </label>
+            <button type="button" class="save-note-btn">Save Note</button>
+            <button type="button" class="remove-btn">Remove</button>
+        </article>
+    </template>
+
+    <footer>
+        <p>© <span id="year">2026</span> Cosmic Explorer</p>
+    </footer>
+</body>
+
+</html>

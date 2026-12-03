@@ -2,16 +2,17 @@
   --font-body: "Nobile", sans-serif;
   --font-subheadings: "Turret Road", sans-serif;
   --font-headers: "Bruno Ace SC", sans-serif;
-  /* colors */
-  --smerald-darker-primary-color: #065A60;
+
+  /* Colors */
+  --smerald-darker-primary-color: #065a60;
   --smerald-secondary-color: #006466;
-  --purple-tertiary-color: #4D194D;
-  --darkblue-color: #212F45;
+  --purple-tertiary-color: #4d194d;
+  --darkblue-color: #212f45;
   --darkblue-purple: #272640;
   --dark-light-purple: #312244;
-  --text-color: #EFF8FB;
+  --text-color: #eff8fb;
 
-  /* sizes */
+  /* Sizes */
   --font-base: 18px;
   --small-font: 0.8em;
   --large-font: 1.2em;
@@ -26,5 +27,85 @@
 body {
   font-family: var(--font-body);
   font-size: var(--font-base);
-  color: var(--dark-grey);
+  color: var(--text-color);
+  background-color: var(--darkblue-color);
+  line-height: 1.6;
+}
+
+header,
+footer {
+  background-color: var(--darkblue-purple);
+  padding: 1rem 1.5rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+h1 {
+  font-family: var(--font-headers);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+h2 {
+  font-family: var(--font-subheadings);
+  margin-bottom: 0.5rem;
+}
+
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background-color: var(--dark-light-purple);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.search-form input,
+.search-form button,
+button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: none;
+}
+
+button,
+.search-form button {
+  background-color: var(--smerald-secondary-color);
+  color: var(--text-color);
+  cursor: pointer;
 }

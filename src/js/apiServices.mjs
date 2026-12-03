@@ -1,8 +1,9 @@
 function normalizeAPOD(rawApod) {
   const formatApod = {
-    id: rawApod?.post_id ? `${rawApod.post_id}-APOD` : "missing-id-APOD", 
+    id: rawApod?.post_id ? `${rawApod.post_id}-APOD` : "missing-id-APOD",
     title: rawApod.title ?? "untitled",
     description: rawApod.alt ?? "Unavailable",
+    explanation: rawApod?.explanation ?? "",
     date: rawApod.date,
     imageUrl: rawApod.hdurl ?? "",
     source: "APOD"
@@ -21,6 +22,8 @@ function normalizeNASA(rawNasa) {
       // the api respond tipically includes several images, on this line I go over at least 3 options
       // in order to have a better chance to always render an image every time
       imageUrl: rawItem.links?.[0]?.href ?? rawItem.links?.[1]?.href ?? rawItem.links?.[2]?.href ?? "",
+      photographer: rawItem.data?.[0]?.photographer ?? "NASA",
+      location: rawItem.data?.[0]?.location ?? "Unknown",
       source: "NASA"
     }
     return formatItem;
