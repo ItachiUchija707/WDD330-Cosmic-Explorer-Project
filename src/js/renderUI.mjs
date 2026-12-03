@@ -1,17 +1,5 @@
 // import { getData } from "./apiServices.mjs";
 
-const nasaApiEndpoints = {
-    // Enter the nasa id after each to get the object's desire data
-    search: "/search",
-    assetById: "/asset/",
-    metadata: "/medata/",
-    captions: "/captions/",
-    // "/album/{album_name}"
-    album: "/album/",
-}
-// This url will query only one object from the API
-const apodAPIurl = `https://science.nasa.gov/wp-json/wp/v2/apod-basic?page=1&per_page=1`;
-
 export function renderAPOD(apodObject) {
     const unwrapApod = apodObject[0];
     const apodTemplate = document.querySelector("#apod-template");
@@ -85,10 +73,7 @@ export function renderDetailedView(ItemToRender) {
     }
 }
 
-export function buildURLquery(userQuery) {
-    const formatQuery = encodeURIComponent(userQuery.trim());
-    return `https://images-api.nasa.gov${nasaApiEndpoints.search}?q=${formatQuery}`;
-}
+
 
 
 

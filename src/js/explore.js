@@ -6,7 +6,8 @@ const userAlerts = document.querySelector("#userAlerts");
 const searchForm = document.querySelector("#search-form");
 
 if (!queryFromParams) {
-    userAlerts.textContent = "Invalid or Empty Search Term. Please Try again"
+    await runSearch("Apollo");
+    userAlerts.textContent = "Try searching something";
 }
 
 else if (queryFromParams) {
