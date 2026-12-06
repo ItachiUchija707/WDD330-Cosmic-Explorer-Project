@@ -1,0 +1,33 @@
+<div class="header-bar">
+    <img class="page-icon" src="images/telescope.svg" alt="telescope icon">
+    <h1>Explore NASA Imagery</h1>
+    <button type="button" id="search-toggle-btn" aria-expanded="false" aria-controls="search-form"
+        aria-label="Toggle search bar">
+        🔍
+    </button>
+    <button type="button" id="menu-toggle-btn" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        ☰
+    </button>
+</div>
+<nav aria-label="Primary navigation">
+    <a href="index.html">APOD Home</a>
+    <a href="explore.html">Explore Search</a>
+    <a href="binnacle.html">Binnacle</a>
+</nav>
+<form class="search-form" id="search-form" action="explore.html" method="get">
+    <label for="user-query">Search NASA archive</label>
+    <input id="user-query" name="q" type="search" placeholder="e.g., Apollo, nebula, JWST">
+    <button type="submit">Search</button>
+</form>
+<section class="discovery-controls" aria-label="Spotlight and random discovery">
+    <div class="spotlight-group" role="group" aria-label="Telescope and mission spotlight">
+        <button type="button" class="spotlight-btn" data-query="James Webb Space Telescope">JWST</button>
+        <button type="button" class="spotlight-btn" data-query="Hubble Space Telescope">Hubble</button>
+        <button type="button" class="spotlight-btn" data-query="Apollo">Apollo</button>
+        <button type="button" class="spotlight-btn" data-query="Mars rover">Mars Rovers</button>
+        <button type="button" class="spotlight-btn" data-query="Artemis">Artemis</button>
+        <button type="button" class="spotlight-btn" data-query="black hole">Black Holes</button>
+    </div>
+    <button type="button" id="explore-cosmos-btn" class="explore-cosmos-btn">Explore Cosmos</button>
+</section>

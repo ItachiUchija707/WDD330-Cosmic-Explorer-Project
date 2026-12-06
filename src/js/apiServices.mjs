@@ -1,3 +1,4 @@
+// normalize/format APOD object for better manipulation across modules
 function normalizeAPOD(rawApod) {
   const formatApod = {
     id: rawApod?.post_id ? `${rawApod.post_id}-APOD` : "missing-id-APOD",
@@ -6,16 +7,19 @@ function normalizeAPOD(rawApod) {
     explanation: rawApod?.explanation ?? "",
     date: rawApod.date,
     imageUrl: rawApod.hdurl ?? "",
+    photographer: rawApod?.credit ?? "NASA",
+    location: "Unknown",
     source: "APOD"
   }
   return [formatApod];
 }
 
+// normalize/format NASA object for better manipulation across modules
 function normalizeNASA(rawNasa) {
 
   function formatNasa(rawItem) {
     const formatItem = {
-      id: rawItem.data?.[0]?.nasa_id ? `${rawItem.data[0].nasa_id}-NASA` : "missing-id-NASA", 
+      id: rawItem.data?.[0]?.nasa_id ? `${rawItem.data[0].nasa_id}-NASA` : "missing-id-NASA",
       title: rawItem.data?.[0]?.title ?? "untitled",
       description: rawItem.data?.[0]?.description ?? "Unavailable",
       date: new Date(rawItem.data?.[0]?.date_created).toLocaleDateString("en-US"),
@@ -32,17 +36,17 @@ function normalizeNASA(rawNasa) {
   const nasaArray = rawNasa?.collection?.items || [];
   // I filter the elements that only reply with media type image, then I mapped each element witht he callback function
   // formatNasa to return a formatted element on each item for easier rendering later as all will share the exact properties.
-  if (Array.isArray(nasaArray) && nasaArray.length > 0)
-  {
+  if (Array.isArray(nasaArray) && nasaArray.length > 0) {
     return nasaArray.filter((element) => element.data?.[0]?.media_type == "image").map((element) => formatNasa(element));
   }
-  else 
-  {
+  else {
     return []
   }
 
 }
 
+// call API and return API response
+// calls normalizer to return uniform objects
 export async function getData(apiUrl) {
   try {
     const response = await fetch(apiUrl);
@@ -61,7 +65,7 @@ export async function getData(apiUrl) {
         // that's why i passed data[0]
         return normalizeAPOD(data[0]);
       }
-        
+
     }
   }
 

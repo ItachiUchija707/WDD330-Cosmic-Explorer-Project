@@ -7,6 +7,7 @@
     <title>Cosmic Explorer | Astronomy Picture of the Day</title>
     <meta name="description"
         content="Explore NASA's Astronomy Picture of the Day, search space imagery, and save observing items.">
+    <link rel="icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -17,18 +18,8 @@
 </head>
 
 <body>
-    <header>
-        <h1>Cosmic Explorer</h1>
-        <nav aria-label="Primary navigation">
-            <a href="index.html">APOD Home</a>
-            <a href="explore.html">Explore Search</a>
-            <a href="watchlist.html">Saved Watchlist</a>
-        </nav>
-        <form class="search-form" id="search-form" action="explore.html" method="get">
-            <label for="user-query">Search NASA archive</label>
-            <input id="user-query" name="q" type="search" placeholder="e.g., Apollo, nebula, JWST">
-            <button type="submit">Search</button>
-        </form>
+    <header id="main-header">
+
     </header>
     <div id="userAlerts"></div>
     <main id="apod-container"></main>
@@ -43,8 +34,8 @@
         </article>
     </template>
 
-    <footer>
-        <p>© <span id="year">2026</span> Cosmic Explorer</p>
+    <footer id="dfooter">
+        <!-- <p>© <span id="year">2026</span> Cosmic Explorer</p> -->
     </footer>
 </body>
 

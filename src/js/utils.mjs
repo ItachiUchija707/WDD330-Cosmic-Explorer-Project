@@ -21,7 +21,7 @@ const apodAPIurl = `https://science.nasa.gov/wp-json/wp/v2/apod-basic?page=1&per
 
 export async function runSearch(userQuery) {
     const alerts = document.querySelector("#userAlerts");
-    
+
     const cleanAPIUrl = buildURLquery(userQuery);
 
     try {
@@ -34,8 +34,8 @@ export async function runSearch(userQuery) {
             renderNASAImages(results);
             syncURL(userQuery);
         }
-            
-        }
+
+    }
 
     catch (error) {
         alerts.textContent = `Something went wrong: HTTP ${error}`;
@@ -57,4 +57,56 @@ function syncURL(userQuery) {
     nextParams.set("q", userQuery.trim());
     const nextUrl = `${window.location.pathname}?${nextParams.toString()}`;
     window.history.replaceState({}, "", nextUrl);
+}
+
+// this function activates the classes on the menu button and search button for mobile views
+export function navigation() {
+    const navBtn = document.querySelector("#menu-toggle-btn");
+    const navBar = document.querySelector("nav");
+    const searchBtn = document.querySelector("#search-toggle-btn");
+    const searchBar = document.querySelector(".search-form");
+
+    navBtn.addEventListener("click", () => {
+        navBar.classList.toggle("is-open");
+        navBtn.classList.toggle("is-open");
+    })
+
+    searchBtn.addEventListener("click", () => {
+        searchBtn.classList.toggle("is-open");
+        searchBar.classList.toggle("is-open");
+    })
+}
+
+// this function renders the innerHTML of a element
+function renderWithTemplate(
+    template,
+    parentElement) {
+    parentElement.innerHTML = template;
+}
+
+// this functions loads a template/hmtl content
+async function loadTemplate(path) {
+    const res = await fetch(path);
+    const template = await res.text();
+    return template;
+}
+
+// this function calls 2 other functions to render header/footer
+export async function loadheaderfooter() {
+    const exploreHeader = window.location.pathname;
+    const headerElement = document.querySelector("#main-header");
+    if (exploreHeader === "/WDD330-Cosmic-Explorer-Project/explore.html") {
+        const exploreHeader = await loadTemplate("./partials/exploreHeader.html");
+        renderWithTemplate(exploreHeader, headerElement);
+    }
+
+    else {
+        const headerTemplate = await loadTemplate("./partials/header.html");
+        renderWithTemplate(headerTemplate, headerElement);
+
+        const footerTemplate = await loadTemplate("./partials/footer.html");
+        const footerElement = document.querySelector("#dfooter");
+        renderWithTemplate(footerTemplate, footerElement);
+    }
+    
 }

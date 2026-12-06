@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cosmic Explorer | Saved binnacle</title>
     <meta name="description" content="View saved space imagery, missions, and personal observing notes.">
+    <link rel="icon" href="images/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -16,33 +17,44 @@
 </head>
 
 <body>
-    <header>
-        <h1>Saved binnacle & Notes</h1>
-        <nav aria-label="Primary navigation">
-            <a href="index.html">APOD Home</a>
-            <a href="explore.html">Explore Search</a>
-            <a href="binnacle.html">Saved Watchlist</a>
-        </nav>
+    <header id="main-header">
+        
     </header>
 
     <main id="binnacle-container" class="results-grid"></main>
 
-    <template id="binnacle-template">
-        <article class="card">
-            <h2></h2>
-            <p></p>
+    <template id="binnacle-card-template">
+        <article class="binnacle-article" data-id="">
             <img src="" alt="">
-            <label>
-                Observation Notes
-                <textarea rows="3" class="note-input"></textarea>
-            </label>
-            <button type="button" class="save-note-btn">Save Note</button>
+            <h2></h2>
             <button type="button" class="remove-btn">Remove</button>
         </article>
     </template>
 
-    <footer>
-        <p>© <span id="year">2026</span> Cosmic Explorer</p>
+    <dialog id="binnacle-detail-dialog" aria-labelledby="binnacle-dialog-title">
+        <article class="binnacle-detail">
+            <button type="button" id="close-binnacle-dialog" aria-label="Close details">Close</button>
+            <h2 id="binnacle-dialog-title"></h2>
+            <p class="detail-photographer"></p>
+            <p class="detail-location"></p>
+            <img src="" alt="">
+            <p class="detail-description"></p>
+
+            <section class="notes-section" aria-label="Personal notes">
+                <h3>Notes</h3>
+                <ul class="notes-list"></ul>
+                <form class="note-form">
+                    <label for="binnacle-note-input">Add a note</label>
+                    <textarea id="binnacle-note-input" class="note-input" rows="3"
+                        placeholder="Write your note here..."></textarea>
+                    <button type="submit" class="save-note-btn">Save Note</button>
+                </form>
+            </section>
+        </article>
+    </dialog>
+
+    <footer id="dfooter">
+        
     </footer>
 </body>
 
