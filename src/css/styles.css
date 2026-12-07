@@ -512,7 +512,7 @@ dialog img {
 
 @keyframes telescoping {
   0% {
-    transform: scale(2) translate(50vw, 0vw) rotate(90deg);
+    transform: scale(2) translate(40vw, 0vw) rotate(90deg);
   }
 
   50% {
