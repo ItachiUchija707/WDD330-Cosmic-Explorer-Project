@@ -68,10 +68,10 @@ const cosmosKeywords = [
 ];
 
 await loadheaderfooter();
-// this variables only exist after loadheaderfooter has completed its job
-
-navigation();
+// these variables only exist after loadheaderfooter has completed its job as well as functions hereafter
 updateFooter();
+navigation();
+
 const userAlerts = document.querySelector("#userAlerts");
 const searchForm = document.querySelector("#search-form");
 const spotlightBtnsList = document.querySelectorAll(".spotlight-btn");

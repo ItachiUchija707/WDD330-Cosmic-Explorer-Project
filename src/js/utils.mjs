@@ -115,13 +115,18 @@ export async function loadheaderfooter() {
 }
 
 
+
 export function updateFooter() {
     const yearElement = document.querySelector("#currentYear");
     const lastModified = document.querySelector("#lastModified");
-    const date = new Date();
-    const currentYear = date.getFullYear();
 
-    yearElement.textContent = currentYear;
-    lastModified.textContent = document.lastModified;
+    const currentYear = new Date().getFullYear();
 
+    if (yearElement) {
+        yearElement.textContent = currentYear;
+    }
+
+    if (lastModified) {
+        lastModified.textContent = document.lastModified;
+    }
 }
