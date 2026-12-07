@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { resolve, dirname } from "node:path"
+
 export default defineConfig({
   base: "/WDD330-Cosmic-Explorer-Project/",
   root: "src",
