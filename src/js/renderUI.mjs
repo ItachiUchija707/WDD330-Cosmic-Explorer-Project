@@ -138,37 +138,45 @@ export function renderBinnacle() {
     const dialogBox = document.querySelector("#binnacle-detail-dialog");
     const binnacleItems = getBinnacle();
 
+    // if user hasn't saved anything let them know to avoid page purpose confusion
+    if (binnacleItems.length === 0) {
+        const noSavedItemsEl = document.createElement("h2");
+        binnacleContainer.appendChild(noSavedItemsEl);
+        binnacleContainer.querySelector("h2").textContent = "No items saved yet. Add items to your binnacle and come back!";
+    }
     // clear the container before to avoid duplicates
-    binnacleContainer.innerHTML = "";
-    binnacleItems.forEach((item) => {
-        const clone = template.content.cloneNode(true);
-        const articleBinnacle = clone.querySelector(".binnacle-article");
-        const imageB = articleBinnacle.querySelector("img");
+    else {
+        binnacleContainer.innerHTML = "";
+        binnacleItems.forEach((item) => {
+            const clone = template.content.cloneNode(true);
+            const articleBinnacle = clone.querySelector(".binnacle-article");
+            const imageB = articleBinnacle.querySelector("img");
 
-        imageB.src = item.imageUrl;
-        imageB.alt = item.description;
-        const id = articleBinnacle.dataset.id = item.id;
-        const removeBtn = articleBinnacle.querySelector(".remove-btn");
-        articleBinnacle.querySelector("h2").textContent = item.title;
+            imageB.src = item.imageUrl;
+            imageB.alt = item.description;
+            const id = articleBinnacle.dataset.id = item.id;
+            const removeBtn = articleBinnacle.querySelector(".remove-btn");
+            articleBinnacle.querySelector("h2").textContent = item.title;
 
-        articleBinnacle.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (e.target.closest(".remove-btn")) return;
-            const closeDialog = dialogBox.querySelector("#close-binnacle-dialog");
-            dialogBox.showModal();
-            renderSavedItem(item);
-            closeDialog.addEventListener("click", () => dialogBox.close());
-        });
+            articleBinnacle.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (e.target.closest(".remove-btn")) return;
+                const closeDialog = dialogBox.querySelector("#close-binnacle-dialog");
+                dialogBox.showModal();
+                renderSavedItem(item);
+                closeDialog.addEventListener("click", () => dialogBox.close());
+            });
 
-        removeBtn.addEventListener("click", () => {
-            const freshBinnacle = getBinnacle();
-            const updatedBinnacle = freshBinnacle.filter((log) => log.id !== id);
-            SaveBinnacle(updatedBinnacle);
-            renderBinnacle();
+            removeBtn.addEventListener("click", () => {
+                const freshBinnacle = getBinnacle();
+                const updatedBinnacle = freshBinnacle.filter((log) => log.id !== id);
+                SaveBinnacle(updatedBinnacle);
+                renderBinnacle();
+            })
+
+            binnacleContainer.appendChild(articleBinnacle);
         })
-
-        binnacleContainer.appendChild(articleBinnacle);
-    })
+    }
 }
 
 // this function will be in charge of rendering the items saved to the binnacle 
