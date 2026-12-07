@@ -140,6 +140,7 @@ export function renderBinnacle() {
 
     // if user hasn't saved anything let them know to avoid page purpose confusion
     if (binnacleItems.length === 0) {
+        binnacleContainer.innerHTML = "";
         const noSavedItemsEl = document.createElement("h2");
         binnacleContainer.appendChild(noSavedItemsEl);
         binnacleContainer.querySelector("h2").textContent = "No items saved yet. Add items to your binnacle and come back!";
