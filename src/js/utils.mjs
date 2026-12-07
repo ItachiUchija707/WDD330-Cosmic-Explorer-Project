@@ -93,23 +93,27 @@ async function loadTemplate(path) {
 
 // this function calls 2 other functions to render header/footer
 export async function loadheaderfooter() {
-    const exploreHeader = window.location.pathname;
+    const currentPath = window.location.pathname;
     const headerElement = document.querySelector("#main-header");
-    if (exploreHeader === "/WDD330-Cosmic-Explorer-Project/explore.html") {
+
+    // Load the appropriate header
+    if (currentPath === "/WDD330-Cosmic-Explorer-Project/explore.html") {
         const exploreHeader = await loadTemplate("./partials/exploreHeader.html");
         renderWithTemplate(exploreHeader, headerElement);
-    }
-
-    else {
+    } else {
         const headerTemplate = await loadTemplate("./partials/header.html");
         renderWithTemplate(headerTemplate, headerElement);
+    }
 
-        const footerTemplate = await loadTemplate("./partials/footer.html");
-        const footerElement = document.querySelector("#dfooter");
+    // Always load the footer, regardless of the page
+    const footerTemplate = await loadTemplate("./partials/footer.html");
+    const footerElement = document.querySelector("#dfooter");
+
+    if (footerElement) {
         renderWithTemplate(footerTemplate, footerElement);
     }
-    
 }
+
 
 export function updateFooter() {
     const yearElement = document.querySelector("#currentYear");
