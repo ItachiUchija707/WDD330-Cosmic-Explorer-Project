@@ -1,13 +1,13 @@
 import { renderAPOD } from "./renderUI.mjs";
 import { getData } from "./apiServices.mjs";
-import { loadheaderfooter, navigation } from "./utils.mjs";
+import { loadheaderfooter, navigation, updateFooter } from "./utils.mjs";
 
 const apodAPIurl = `https://science.nasa.gov/wp-json/wp/v2/apod-basic?page=1&per_page=1`;
 
 // if a await statement is not placed before loadheaderfooter, some elements such as pageIcon won't be available
 // to be selected yet throwing some errors
 await loadheaderfooter();
-
+updateFooter();
 // add a class to the icon page only on the index where it's supposed to run the animation telescoping
 const pageIcon = document.querySelector(".page-icon");
 const searchForm = document.querySelector("#search-form");
@@ -15,6 +15,7 @@ if (pageIcon) {
   pageIcon.classList.add("animationToggle");
 }
 navigation();
+
 
 // event listener to check if user enters a search which will take the user to the explore page
 // the user query it's sent with URLSearchParams so it later can be render on page load.

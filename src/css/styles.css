@@ -331,6 +331,43 @@ dialog img {
   border-radius: 15px;
 }
 
+/* footer Styling */
+
+/* Footer Styling */
+#dfooter {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.footer-text {
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+}
+
+.footer-text p {
+  margin: 0.35rem 0;
+  font-size: var(--small-font);
+}
+
+.footer-text p:first-child {
+  font-family: var(--font-subheadings);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.footer-text a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-text a:hover {
+  color: var(--text-color);
+}
+
 /* Desktop view*/
 @media (min-width: 601px) {
 

@@ -1,4 +1,4 @@
-import { runSearch, navigation, loadheaderfooter } from "./utils.mjs";
+import { runSearch, navigation, loadheaderfooter, updateFooter } from "./utils.mjs";
 
 const params = new URLSearchParams(window.location.search);
 const queryFromParams = params.get("q");
@@ -68,11 +68,10 @@ const cosmosKeywords = [
 ];
 
 await loadheaderfooter();
-
 // this variables only exist after loadheaderfooter has completed its job
 
-
 navigation();
+updateFooter();
 const userAlerts = document.querySelector("#userAlerts");
 const searchForm = document.querySelector("#search-form");
 const spotlightBtnsList = document.querySelectorAll(".spotlight-btn");
