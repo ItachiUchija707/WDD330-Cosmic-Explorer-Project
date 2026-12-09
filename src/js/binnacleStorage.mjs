@@ -40,7 +40,7 @@ export function saveToBinnacle(item) {
         // if the item does not exist, we add the item to the end of the array, additionally, we check if the array as the notes property which 
         // should be an array where notes will be stored. 
         currentSavingList.push({ ...item, notes: Array.isArray(item.notes) ? item.notes : [] });
-        console.log(currentSavingList);
+        // console.log(currentSavingList);
         localStorage.setItem(BINNACLE_KEY, JSON.stringify(currentSavingList));
         return true;
     }
